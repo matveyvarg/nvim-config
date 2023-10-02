@@ -6,6 +6,10 @@ local function set_keymap()
 	local map = vim.keymap.set
 	local option = { noremap = true, silent = true }
 
+	-- Common commands
+	map('i', keys.exit_insert_mode, '<Esc>', {noremap = true})
+
+
 	map("n", keys.jump_left_window, "<C-W>h", option)
 	map("n", keys.jump_down_window, "<C-W>j", option)
 	map("n", keys.jump_up_window, "<C-W>k", option)
@@ -34,6 +38,9 @@ local function set_keymap()
 
 	-- Supported by bufferline
 	map("n", keys.pick_tab, ":BufferLinePick<CR>", option)
+	map("n", keys.next_tab, ":BufferLineCycleNext<CR>", option)
+	map('n', keys.prev_tab, ':BufferLineCyclePrev<CR>', option)
+
 
 	-- Supported by nvim-tree
 	map("n", keys.file_explorer, ":Neotree position=left source=filesystem action=show toggle=true<CR>", option)
@@ -45,7 +52,8 @@ local function set_keymap()
 	-- Supported by diffview
 	map("n", keys.diff_open, ":DiffviewOpen<CR>", option)
 	map("n", keys.diff_close, ":DiffviewClose<CR>", option)
-
+    -- Supported by formatter
+	map("n", keys.format, ":Format<CR>", option)
 	-- Supported by toggleterm
 	-- float terminal
 	local float_terminal_default = require("toggleterm.terminal").Terminal:new({

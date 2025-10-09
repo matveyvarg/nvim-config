@@ -141,6 +141,9 @@ local function set_keymap()
 
 	-- Supported by nvim-session-manager
 	map("n", keys.switch_session, ":SessionManager load_session<CR>", option)
+
+	-- Supported by search replace
+	map("n", keys.open_replace, function() require("ssr").open() end)
 end
 
 -- Set up transparency

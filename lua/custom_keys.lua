@@ -21,7 +21,7 @@ return {
 	-- Use the shortcut to open or close file explorer.
 	file_explorer = "<F9>",
 	-- Use the shortcut to open or close git status on a float window.
-	git_status = "<F8>",
+	git_status = "<leader>gs",
 
 	-- View other usage of the plugin: https://github.com/stevearc/aerial.nvim
 	-- Use the shortcut to open or close the outline, it need to call the lsp server.
@@ -70,4 +70,7 @@ return {
 	-- Use the shortcut to format your codes.
 	format = "<leader>ft",
     exit_insert_mode = "jk",
+	open_replace = "<leader>sr",
+	-- Copy to buffer
+	copy_to_buffer = "<leader>cc"
 }

@@ -29,8 +29,8 @@ return {
 
 	-- View other usage of the plugin: https://github.com/akinsho/toggleterm.nvim
 	-- Use the shortcut to open or close the terminal.
-	terminal_float = "<A-u>", -- open terminal in a float window
-	terminal_bottom = "<A-b>", -- open terminal at the bottom
+	terminal_float = "<M-u>", -- open terminal in a float window
+	terminal_bottom = "<M-b>", -- open terminal at the bottom
 
 	-- View other usage of the plugin: https://github.com/Shatur/neovim-session-manager
 	-- Use the shortcut to switch a session.

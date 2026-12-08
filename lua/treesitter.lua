@@ -1,22 +1,28 @@
-require'nvim-treesitter.configs'.setup {
-  -- Парсеры, которые мы собираемся использовать
-  ensure_installed = { "lua", "python", "javascript", "typescript"},
+return function()
+	require("nvim-treesitter").setup({
+		install_dir = vim.fn.stdpath("data") .. "/site",
+	})
+	vim.treesitter.language.register("markdown", "mdx")
 
-  sync_install = false,
-
-  -- Automatically install missing parsers when entering buffer
-  -- Recommendation: set to false if you don't have `tree-sitter` CLI installed locally
-  auto_install = true,
-
-
-  highlight = {
-    -- `false` will disable the whole extension
-    enable = true,
-
-    -- Setting this to true will run `:h syntax` and tree-sitter at the same time.
-    -- Set this to `true` if you depend on 'syntax' being enabled (like for indentation).
-    -- Using this option may slow down your editor, and you may see some duplicate highlights.
-    -- Instead of true it can also be a list of languages
-    additional_vim_regex_highlighting = false,
-  },
-}
+	vim.api.nvim_create_autocmd("FileType", {
+		group = vim.api.nvim_create_augroup("UserTreesitter", { clear = true }),
+		callback = function(event)
+			if vim.bo[event.buf].buftype ~= "" then
+				return
+			end
+			local stats = vim.uv.fs_stat(vim.api.nvim_buf_get_name(event.buf))
+			if stats and stats.size > 100 * 1024 then
+				return
+			end
+			local lang = vim.treesitter.language.get_lang(vim.bo[event.buf].filetype)
+			-- Missing parsers use Vim syntax until installed with :TSInstall.
+			if not lang or not vim.treesitter.language.add(lang) then
+				return
+			end
+			vim.treesitter.start(event.buf, lang)
+			if vim.treesitter.query.get(lang, "indents") then
+				vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+			end
+		end,
+	})
+end

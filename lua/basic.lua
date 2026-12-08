@@ -1,5 +1,9 @@
 HOME = os.getenv("HOME")
 
+-- Disable built-in netrw in favor of neo-tree
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
 vim.opt.termguicolors = true
 vim.opt.cursorline = true
 vim.opt.updatetime = 200
@@ -74,7 +78,6 @@ vim.opt.wildignore =
 --       au InsertLeave * set cursorline
 --   augroup END
 -- ]])
-
 vim.cmd([[
     set noeb
     set t_Co=256

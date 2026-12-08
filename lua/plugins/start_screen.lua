@@ -13,10 +13,13 @@ return {
 			dashboard.section.header.opts.hl = "HardHackerRed"
 
 			-- footer
-			local handle = io.popen("fortune")
-			local fortune = handle:read("*a")
-			handle:close()
-			dashboard.section.footer.val = fortune
+			dashboard.section.footer.val = {}
+			if vim.fn.executable("fortune") == 1 then
+				local fortune = vim.fn.system({ "fortune" })
+				if vim.v.shell_error == 0 then
+					dashboard.section.footer.val = vim.split(vim.trim(fortune), "\n")
+				end
+			end
 
 			-- button
 			local create_button = function(key, desc, action)
@@ -49,7 +52,7 @@ return {
 			vim.cmd([[
 			autocmd User AlphaReady set showtabline=0 | autocmd BufUnload <buffer> set showtabline=2
 			autocmd User AlphaReady set laststatus=0 | autocmd BufUnload <buffer> set laststatus=3
-			autocmd User AlphaReady :NeoTreeClose
+			autocmd User AlphaReady :Neotree close
 			autocmd User AlphaReady :AerialCloseAll
 			]])
 		end,

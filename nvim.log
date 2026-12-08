@@ -1,0 +1,9 @@
+ERR 2026-08-07T13:01:18.746 nvim.12533.0 loop_close:172: uv_loop_close() hang?
+[-AI] async    0x1009f88d8
+[R--] fs_event 0x1012e59f0
+ERR 2026-08-07T13:01:55.377 nvim.13776.0 loop_close:172: uv_loop_close() hang?
+[-AI] async    0x1043d08d8
+[R--] fs_event 0x104df9bc0
+ERR 2026-08-07T13:06:52.899 nvim.14266.0 loop_close:172: uv_loop_close() hang?
+[-AI] async    0x1047848d8
+[R--] fs_event 0x10519b490
